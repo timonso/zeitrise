@@ -5,7 +5,7 @@ import { scaled } from '@/styles/constants';
 
 export function AboutContent() {
     return (
-        <div className={styles.side_panel_full}>
+        <div className={`${styles.side_panel_full} scroll_y`}>
             <IconLogo width={scaled(128)} />
             <div className={styles.about_logo}>
                 <WordmarkLogo width={scaled(128)} />

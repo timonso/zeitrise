@@ -48,7 +48,7 @@ export const EventDetails = ({ id, date, title, category, description, thumbnail
     }, []);
 
     return (
-        <div className={styles.event_details} key={id}>
+        <div className={`${styles.event_details} scroll_y`} key={id}>
             <div className={`${styles.event_details_thumbnail}`}>
                 <div className={styles.img_bg} style={{ backgroundImage: `url(${thumbnail})` }} />
                 <img src={thumbnail} alt={title} />

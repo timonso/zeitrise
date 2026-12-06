@@ -22,6 +22,7 @@
     display: flex;
     flex-direction: column;
     gap: calc(24px * var(--interface-scale));
+    padding-bottom: calc(32px * var(--interface-scale));
 }
 
 .event_details_body {
@@ -182,7 +183,7 @@
         z-index: 1;
         border-radius: var(--border-radius-inner-small);
         /* box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.15); */
-        filter: drop-shadow(0px 0px 1px rgba(0, 0, 0, 0.15));
+        filter: drop-shadow(0px 0px 4px rgba(0, 0, 0, 0.15));
     }
 }
 

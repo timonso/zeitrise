@@ -1,5 +1,5 @@
 .side_panel_full {
-    padding: calc(24px * var(--interface-scale));
+    padding: calc(64px * var(--interface-scale)) calc(24px * var(--interface-scale));
     display: flex;
     flex-direction: column;
     gap: calc(8px * var(--interface-scale));

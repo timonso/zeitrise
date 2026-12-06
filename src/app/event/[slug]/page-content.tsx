@@ -1,5 +1,4 @@
 'use client';
-
 import { EventDetails } from "@/components/content/event";
 import type { EventProps } from "@/components/content/event-types";
 import { useEventStore } from "@/context/scene-store";
@@ -26,8 +25,6 @@ export default function EventPageContent({
     }
 
     return (
-        <div>
-            <EventDetails {...event} />
-        </div>
+        <EventDetails {...event} />
     );
 }

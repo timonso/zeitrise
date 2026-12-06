@@ -18,7 +18,7 @@ export default function EventPageLayout({
         await navigator.clipboard.writeText(currentUrl);
     }
     return (
-        <div className={styles.event_page_layout}>
+        <div className={styles.event_panel}>
             <div className={styles.event_page_navigation_wrapper}>
                 <Link href="/day" className={`${buttons.page_navigation_button} ${buttons.clickable}`}>
                     <ArrowLeft height={scaled(16)} />
@@ -30,8 +30,7 @@ export default function EventPageLayout({
                     Share
                 </button>
             </div>
-            
-            {children}
+                {children}
         </div>
     );
 }

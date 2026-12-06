@@ -11,27 +11,8 @@ import ArrowRight from '../../media/curves/symbols/arrow_right_dot.svg';
 import Cross from '@/media/curves/symbols/cross.svg';
 import FilterAll from '@/media/curves/symbols/filter_all.svg';
 import { scaled } from '@/styles/constants';
-import { EventCard, EventProps, sampleEvent } from '@/components/content/event';
-
-const WIKIPEDIA_OTD_URL = "https://en.wikipedia.org/api/rest_v1/feed/onthisday/events/";
-
-interface WikiEvent {
-    text: string;
-    year: number;
-    pages: {
-        title: string;
-        description: string;
-        extract: string;
-        thumbnail?: {
-            source: string;
-        };
-        content_urls: {
-            desktop: {
-                page: string;
-            };
-        };
-    }[];
-}
+import { EventCard, EventProps } from '@/components/content/event';
+import { fetchDayEvents } from '@/components/utils/event-queries';
 
 
 const EventFilter = () => {
@@ -148,45 +129,7 @@ export default function Day() {
     const { selectedDate } = useDateStore();
     const { setCurrentMode } = useNavigationStore();
     const { currentDecade } = useDateStore();
-    const [ eventsLoaded, setEventsLoaded ] = useState(false);
-
-    async function fetchDayEvents(date: Date = new Date()): Promise<EventProps[]> {
-        const decade = dateToDecade(date);
-        const month = date.getMonth() + 1;
-        const day = date.getDate();
-        const query = `${WIKIPEDIA_OTD_URL}${month}/${day}`;
-
-        const yearToDecade = (year: number): number => {
-            return Math.floor(year / 10) * 10;
-        }
-
-        const response = await fetch(query);
-
-        if (!response.ok) {
-            console.error(`Failed to fetch events: ${response.statusText}`);
-            return [];
-        }
-
-        const data: { events: WikiEvent[] } = await response.json();
-        console.log("Fetched events:", data);
-
-        const decadeEvents =
-            data.events.filter(event => yearToDecade(event.year) === decade)
-                .map(event => {
-                    const page = event.pages[0];
-                    return {
-                        id: `${event.year}-${page.title}`,
-                        date: new Date(event.year, month - 1, day),
-                        title: event.text,
-                        category: 'Other',
-                        description: page.extract,
-                        thumbnail: page.thumbnail ? page.thumbnail.source : null,
-                        link: page.content_urls.desktop.page,
-                    } as EventProps;
-                });
-
-        return decadeEvents;
-    }
+    const [eventsLoaded, setEventsLoaded] = useState(false);
 
     useEffect(() => {
         setCurrentMode('DAY');
@@ -203,14 +146,17 @@ export default function Day() {
     }, [selectedDate]);
 
     return (
-        eventsLoaded ? (
-        <div className={styles.day_panel}>
-            <EventFilter />
-                <DecadeAccordion decade={currentDecade} />
-        </div>
-    ) : (
-        <div className={styles.loading_panel}>
-            <StackLoop width={scaled(128)} fill="currentColor" className={loading.stack_loading_icon} />
-        </div>
-    ));
+        eventsLoaded
+            ? (
+                <div className={styles.day_panel}>
+                    <EventFilter />
+                    <DecadeAccordion decade={currentDecade} />
+                </div>
+            )
+
+            : (
+                <div className={styles.loading_panel}>
+                    <StackLoop width={scaled(128)} fill="currentColor" className={loading.stack_loading_icon} />
+                </div>
+            ));
 }

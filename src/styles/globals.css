@@ -23,6 +23,7 @@
   --border: calc(1px * var(--interface-scale)) solid var(--outline-light);
   --border-radius: calc(16px * var(--interface-scale));
   --border-radius-inner: calc(6px * var(--interface-scale));
+  --border-radius-inner-small: calc(4px * var(--interface-scale));
   --fill-dark: #b8b8b8;
   --fill-darker: #4a4a4a;
   --fill-light: #ededed;
@@ -37,6 +38,10 @@
   @media (max-height: 800px) {
     --interface-scale: 0.8 !important;
   }
+}
+
+button {
+  color: var(--text-color);
 }
 
 .cat_nature {

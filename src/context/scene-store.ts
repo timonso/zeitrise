@@ -4,7 +4,10 @@ import { setURLDate } from '@/components/utils/url-sync';
 import { Camera } from 'three';
 import type { OrbitControls } from 'three-stdlib';
 import { ToastMessage } from '@/components/panels/toast-panel';
-import { EventProps } from '@/components/content/event';
+import type { EventProps } from '@/components/content/event-types';
+import { dateToDecade } from '@/components/utils/date-utils';
+
+export { dateToDecade } from '@/components/utils/date-utils';
 
 export type NavigationMode = 'EXPLORE' | 'DAY' | 'DIVE' | 'MAP' | 'ABOUT';
 
@@ -27,11 +30,6 @@ export const rotationToMonth = (rotation: number) => {
 export const targetYToYear = (targetY: number) => {
     const year = Math.round(targetY / 1.35);
     return year;
-}
-
-export const dateToDecade = (date: Date) => {
-    const year = date.getFullYear();
-    return Math.floor(year / 10) * 10;
 }
 
 const INITIAL_TARGET_HEIGHT = yearToTargetY(4.5);

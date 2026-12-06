@@ -122,3 +122,19 @@
         /* border: var(--border); */
     }
 }
+
+.page_navigation_button {
+    display: flex;
+    place-items: center;
+    justify-content: center;
+    gap: calc(7px * var(--interface-scale));
+    width: fit-content;
+    height: 100%;
+    padding: calc(12px * var(--interface-scale));
+    background: var(--panel-fill);
+    border-radius: calc(10px * var(--interface-scale));
+    border: var(--border);
+    font-family: var(--font-geist-sans);
+    font-size: calc(16px * var(--interface-scale));
+    /* font-weight: 500; */
+}

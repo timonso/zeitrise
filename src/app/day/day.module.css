@@ -178,6 +178,8 @@
         /* height: calc(24px * var(--interface-scale)); */
         min-width: calc(32px * var(--interface-scale));
         /* color: var(--fill-lighter) */
+        outline: calc(2px * var(--interface-scale)) solid rgba(255, 255, 255, 0.2);
+        outline-offset: calc(-2px * var(--interface-scale));
     }
 
     &.focused {
@@ -196,6 +198,7 @@
             opacity: 0.9;
             background-color: var(--accent);
             color: var(--fill-lighter);
+
         }
     }
 

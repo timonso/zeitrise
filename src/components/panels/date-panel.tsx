@@ -13,7 +13,6 @@ import DialRim from '../../media/curves/dial_rim.svg';
 import TodayIcon from '../../media/curves/symbols/today.svg';
 import RandomIcon from '../../media/curves/symbols/random.svg';
 import FaceLoop from '../../media/curves/animated/face_loop.svg';
-import Spectacles from '../../media/curves/symbols/eyes.svg';
 import Monocle from '../../media/curves/symbols/monocle.svg';
 import { useEffect, useState } from 'react';
 import { setCameraTargetToYear } from '@/context/scene-store';
@@ -53,7 +52,7 @@ const YearDial = () => {
     const isGregorianYear = year >= 1582;
 
     const setRandomDate = () => {
-        const randomYear = Math.floor(Math.random() * year) + 1;
+        const randomYear = Math.floor(Math.random() ** 0.1 * new Date().getFullYear()) + 1;
         const randomMonth = Math.floor(Math.random() * 12);
         const maxDay = new Date(randomYear, randomMonth + 1, 0).getDate();
         const randomDay = Math.floor(Math.random() * maxDay) + 1;

@@ -40,7 +40,6 @@ export const EventCard = ({ id, contentId, date, title, category, description, t
 }
 
 export const EventDetails = ({ id, date, title, category, description, thumbnail, link, relatedLinks }: EventProps) => {
-    thumbnail = thumbnail || '/media/curves/symbols/event.svg';
     const setSelectedDate = useDateStore((state) => state.setSelectedDate);
 
     useEffect(() => {
@@ -50,30 +49,46 @@ export const EventDetails = ({ id, date, title, category, description, thumbnail
     return (
         <div className={`${styles.event_details} scroll_y`} key={id}>
             <div className={`${styles.event_details_thumbnail}`}>
-                <div className={styles.img_bg} style={{ backgroundImage: `url(${thumbnail})` }} />
-                <img src={thumbnail} alt={title} />
+                {thumbnail ? (
+                    <>
+                        <div className={styles.img_bg} style={{ backgroundImage: `url(${thumbnail})` }} />
+                        <img src={thumbnail} alt={title} />
+                        <div className={styles.img_src}>
+                            {`Source: `}
+                            <Link href={thumbnail} target="_blank" rel="noopener noreferrer">
+                                {thumbnail.split('/')[2]}
+                            </Link>
+                        </div>
+                    </>
+                ) : (
+                    <>
+                        <div className={`${styles.img_bg} ${styles.placeholder}`} />
+                        <EventIcon width={scaled(32)} height={scaled(32)} />
+                    </>
+                )
+                }
             </div>
-                <div className={styles.event_details_body}>
-                    <div className={` ${styles.event_details_category} cat_${category.toLowerCase()}`}>
-                        {category.toUpperCase()}
-                    </div>
-                    <div className={styles.event_details_header}>
-                        <h3 className={styles.event_title} title={title}>{title}</h3>
-                    </div>
-                    <div className={styles.event_details_description}>
-                        {description}
-                    </div>
-                    {/* <div className={styles.event_details_date}>
+            <div className={styles.event_details_body}>
+                <div className={` ${styles.event_details_category} cat_${category.toLowerCase()}`}>
+                    {category.toUpperCase()}
+                </div>
+                <div className={styles.event_details_header}>
+                    <h3 className={styles.event_title} title={title}>{title}</h3>
+                </div>
+                <div className={styles.event_details_description}>
+                    {description}
+                </div>
+                {/* <div className={styles.event_details_date}>
                         {date}
                     </div> */}
-                    <div className={styles.event_details_link_gallery}>
-                        {relatedLinks?.map((link, index) => (
-                            <Link className={`${styles.event_details_link} ${buttons.clickable}`} key={index} href={link.url} target="_blank" rel="noopener noreferrer">
-                                {link.title}
-                            </Link>
-                        ))}
-                    </div>
+                <div className={styles.event_details_link_gallery}>
+                    {relatedLinks?.map((link, index) => (
+                        <Link className={`${styles.event_details_link} ${buttons.clickable}`} key={index} href={link.url} target="_blank" rel="noopener noreferrer">
+                            {link.title}
+                        </Link>
+                    ))}
                 </div>
             </div>
-            )
+        </div>
+    )
 }

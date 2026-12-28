@@ -3,6 +3,7 @@
   --foreground: #171717;
   --accent: rgb(0, 85, 68);
   --panel-fill: rgba(255, 255, 255, 0.8);
+  --panel-fill-darker: rgba(255, 255, 255, 0.6);
   --overlay: rgb(240, 240, 240);
   --accent-light: rgba(0, 85, 68, 0.2);
   --accent-light-opaque: rgba(0, 85, 68);
@@ -20,6 +21,7 @@
   --dial-size: calc(210px * var(--interface-scale));
 
   --outline-light: #c0c0c0bd;
+  --outline-dark: #383838bd;
   --border: calc(1px * var(--interface-scale)) solid var(--outline-light);
   --border-radius: calc(16px * var(--interface-scale));
   --border-radius-inner: calc(6px * var(--interface-scale));
@@ -44,14 +46,24 @@ button {
   color: var(--text-color);
 }
 
-.cat_nature {
+.cat_people {
   --cat-color: rgb(32, 122, 32);
   --cat-color-light: rgba(32, 122, 32, 0.3);
 }
 
 .cat_movies {
-  --cat-color: rgb(100,0,0);
+  --cat-color: rgb(159, 26, 0);
   --cat-color-light: rgba(100,0,0,0.3);
+}
+
+.cat_music {
+  --cat-color: rgb(0, 87, 202);
+  --cat-color-light: rgba(0, 0, 145, 0.3);
+}
+
+.cat_literature {
+  --cat-color: rgb(202, 145, 0);
+  --cat-color-light: rgba(145, 0, 87, 0.3);
 }
 
 @keyframes detect-overflow {

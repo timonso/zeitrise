@@ -26,6 +26,12 @@ export const ToastPanel = () => {
         setToast(null);
     };
 
+    if (category === 'info') {
+        setTimeout(() => {
+            setToast(null);
+        }, 15000);
+    }
+
     const getIcon = (category: 'info' | 'issue' | 'error') => {
         switch (category) {
             case 'info':

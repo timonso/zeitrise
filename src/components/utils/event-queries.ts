@@ -1,5 +1,6 @@
 import { dateToDecade } from "@/components/utils/date-utils";
 import type { EventProps } from "@/components/content/event-types";
+import { EventCategory } from "@/context/scene-store";
 const WIKIPEDIA_OTD_URL = "https://en.wikipedia.org/api/rest_v1/feed/onthisday/events/";
 
 interface WikiEvent {
@@ -49,7 +50,7 @@ export async function fetchDayEvents(date: Date = new Date()): Promise<EventProp
                         id: `${event.year}-${page.title}`,
                         date: new Date(event.year, month - 1, day),
                         title: event.text,
-                        category: 'Other',
+                        category: EventCategory.Movies,
                         description: page.extract,
                         thumbnail: page.thumbnail ? page.thumbnail.source : null,
                         link: page.content_urls.desktop.page,

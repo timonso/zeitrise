@@ -58,7 +58,7 @@
 }
 
 .category_chip {
-    opacity: 0.8;
+    opacity: 0.6;
     height: calc(32px * var(--interface-scale));
     padding: calc(6px * var(--interface-scale)) calc(12px * var(--interface-scale));
     border-radius: calc(128px * var(--interface-scale));
@@ -75,7 +75,6 @@
     justify-content: center;
 
     &.toggle_all {
-        opacity: 1.0;
         min-width: calc(32px * var(--interface-scale));
         min-height: calc(32px * var(--interface-scale));
         padding: calc(6px * var(--interface-scale));
@@ -83,9 +82,12 @@
 
     &.selected {
         opacity: 1.0;
-        border-color: var(--accent);
-        background-color: var(--accent-light);
+        /* border-color: var(--accent); */
         /* color: var(--fill-lighter); */
+
+        & .category_dot {
+            background-color: var(--cat-color);
+        }
     }
 }
 
@@ -93,8 +95,8 @@
     --dim: calc(10px * var(--interface-scale));
     width: var(--dim);
     height: var(--dim);
+    border: 2px solid var(--cat-color);
     border-radius: var(--dim);
-    background-color: var(--cat-color);
 }
 
 .decade_accordion {

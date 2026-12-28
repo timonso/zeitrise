@@ -16,7 +16,7 @@ import { fetchDayEvents } from '@/components/utils/event-queries';
 
 
 const EventFilter = () => {
-    const availableCategories: EventCategory[] = ['People', 'Nature', 'Movies', 'Music', 'Literature', 'Politics', 'Science', 'Other'];
+    const availableCategories: EventCategory[] = [EventCategory.Events, EventCategory.People, EventCategory.Movies, EventCategory.Music, EventCategory.Literature];
     const { selectedCategories, setSelectedCategories } = useEventFilterStore();
     const someCategoriesSelected = selectedCategories.length < availableCategories.length;
 
@@ -31,7 +31,7 @@ const EventFilter = () => {
     return (
         <div className={styles.event_filter_wrapper}>
             <div className={styles.event_filter_header}>
-                Filter events by category:
+                Filter entries by category:
             </div>
             <div className={`${styles.chip_wrapper}`}>
                 <div className={`${styles.category_chip} ${buttons.clickable} ${styles.toggle_all} ${!someCategoriesSelected ? styles.selected : ''}`} onClick={toggleAllCategories}>

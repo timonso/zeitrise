@@ -11,7 +11,13 @@ export { dateToDecade } from '@/components/utils/date-utils';
 
 export type NavigationMode = 'EXPLORE' | 'DAY' | 'DIVE' | 'MAP' | 'ABOUT';
 
-export type EventCategory = 'People' | 'Nature' | 'Movies' | 'Music' | 'Literature' | 'Politics' | 'Science' | 'Other';
+export enum EventCategory {
+    People = 'People',
+    Movies = 'Movies',
+    Music = 'Music',
+    Literature = 'Literature',
+    Events = 'Events'
+}
 
 export const yearToTargetY = (year: number) => {
     year = year % 10;
@@ -195,7 +201,7 @@ export const useEventStore = create<EventState>()(
 
 export const useEventFilterStore = create<EventFilterState>()(
     subscribeWithSelector((set, get) => ({
-        selectedCategories: ['People', 'Nature', 'Movies', 'Music', 'Literature', 'Politics', 'Science', 'Other'],
+        selectedCategories: [EventCategory.Events, EventCategory.People, EventCategory.Movies, EventCategory.Music, EventCategory.Literature],
         setSelectedCategories: (categories: EventCategory[]) => {
             set({ selectedCategories: categories});
         },

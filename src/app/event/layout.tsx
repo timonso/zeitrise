@@ -7,15 +7,23 @@ import ArrowLeft from '@/media/curves/symbols/arrow_left_filled.svg';
 import EventIcon from '@/media/curves/symbols/event.svg';
 import ShareIcon from '@/media/curves/symbols/share.svg';
 import { scaled } from '@/styles/constants';
+import { useUIStore } from '@/context/scene-store';
 
 export default function EventPageLayout({
     children,
 }: Readonly<{
     children: React.ReactNode;
 }>) {
+    const { setToast } = useUIStore();
+
     const handleShare = async () => {
         const currentUrl = window.location.href.split('#')[0];
         await navigator.clipboard.writeText(currentUrl);
+        const toastMessage = {
+            message: 'Link copied to clipboard',
+            category: 'info' as const,
+        };
+        setToast(toastMessage);
     }
     return (
         <div className={styles.event_panel}>
@@ -30,7 +38,7 @@ export default function EventPageLayout({
                     Share
                 </button>
             </div>
-                {children}
+            {children}
         </div>
     );
 }

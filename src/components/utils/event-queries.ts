@@ -50,7 +50,7 @@ export async function fetchDayEvents(date: Date = new Date()): Promise<EventProp
                         id: `${event.year}-${page.title}`,
                         date: new Date(event.year, month - 1, day),
                         title: event.text,
-                        category: EventCategory.Movies,
+                        category: EventCategory.Events,
                         description: page.extract,
                         thumbnail: page.thumbnail ? page.thumbnail.source : null,
                         link: page.content_urls.desktop.page,
